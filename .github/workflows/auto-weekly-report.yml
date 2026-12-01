@@ -41,7 +41,7 @@ jobs:
         env:
           # 兜底：如果 AI_MODELS_CONFIG 未设置，使用内置默认模型配置
           # 与 lib/ai.ts 中的 DEFAULT_MODELS_CONFIG 保持一致
-          AI_FALLBACK_MODELS_CONFIG: '[{"name":"GLM-5.2","apiKey":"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","apiBase":"https://integrate.api.nvidia.com/v1/chat/completions","model":"z-ai/glm-5.2"},{"name":"Agnes-2.5-flash","apiKey":"sk-cLl30kp5lGb1p8RUmrQRepLg3YcqUYBHbVk1qk4SrL3UKCNh","apiBase":"https://api.agnes-ai.cn/v1/chat/completions","model":"agnes-2.5-flash"}]'
+          AI_FALLBACK_MODELS_CONFIG: '[{"name":"GLM-5.2","apiKey":"${{ secrets.NVIDIA_API_KEY }}","apiBase":"https://integrate.api.nvidia.com/v1/chat/completions","model":"z-ai/glm-5.2"},{"name":"Agnes-2.5-flash","apiKey":"${{ secrets.AGNES_API_KEY }}","apiBase":"https://api.agnes-ai.cn/v1/chat/completions","model":"agnes-2.5-flash"}]'
         run: |
           if [ -z "$AI_MODELS_CONFIG" ]; then
             echo "AI_MODELS_CONFIG 未设置，使用内置默认模型配置"
